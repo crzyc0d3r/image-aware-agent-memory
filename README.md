@@ -9,19 +9,7 @@ This project has two explicit execution modes:
 | Local demonstration | SQLite stores PNG/JPEG/WebP bytes and description vectors. A deterministic 128-dimensional token hash with cosine similarity illustrates retrieval mechanics; it is not a learned semantic embedding or pixel search. | `requirements.txt` |
 | Native Oracle workflow | Oracle AI Agent Memory 26.8 persists image DOCUMENT records in Oracle AI Database and performs vector retrieval using the configured text embedder. | `requirements-oracle.txt`, a POSIX runtime, Oracle AI Database, and a configured model provider |
 
-```mermaid
-flowchart LR
-    A[Synthetic support screenshot] --> B[Bytes and description]
-    B --> C[(Image memory store)]
-    Q[Text query] --> E[Description embedding]
-    C --> F[Scoped description search]
-    E --> F
-    F --> G[Metadata and image ID; no bytes]
-    G --> H[Explicit load request]
-    H --> C
-    C --> I[Original image bytes]
-    B --> J[Ordered text / image / text message]
-```
+![Image-aware agent memory · Architecture and data flow](docs/architecture.svg)
 
 ## Run the local demonstration
 
@@ -62,7 +50,7 @@ The command creates a new uniquely named synthetic image and thread on each run.
 
 Native database connectivity, schema creation, model service calls and POSIX image decoding require the configured environment and are not exercised by the offline tests. The contract test verifies native method signatures against the installed SDK with mocked service results; it is not an integration test.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
